@@ -204,7 +204,7 @@ egui_system_font_provider = { git = "https://github.com/daedal-one/egui.git", re
 eframe = { git = "https://github.com/daedal-one/egui.git", rev = "af7ccc2e391b5c3a689b562f1689897710a24137" }
 egui_demo_lib = { git = "https://github.com/daedal-one/egui.git", rev = "af7ccc2e391b5c3a689b562f1689897710a24137" }
 egui_inspection = { git = "https://github.com/daedal-one/egui.git", rev = "af7ccc2e391b5c3a689b562f1689897710a24137" }
-winit = { git = "https://github.com/storytold/winit.git", rev = "0dfcec0eb62fda5904137a63a6dd0c3d83295f45" }
+winit = { git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
 lopdf = { path = "vendor/lopdf" }
 vello_common = { path = "vendor/vello_common" }
 vello_cpu = { path = "vendor/vello_cpu" }
