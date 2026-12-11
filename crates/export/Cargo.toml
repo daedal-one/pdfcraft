@@ -16,7 +16,7 @@ craft-mime.workspace = true
 craft-rtf = { workspace = true, features = ["doc"] }
 craft-wordmodel.workspace = true
 craft-docx.workspace = true
-craft-html = { git = "https://github.com/daedal-one/craft-libs", rev = "9fa917b7b9f98e46b25f88aa009f3045a188b79d", version = "0.1.0", features = ["standalone"] }
+craft-html = { git = "https://github.com/daedal-one/craft-libs", rev = "6f5a3320617e2823c5cf67a0d75d4e2c70869200", version = "0.1.0", features = ["standalone"] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 craft-pptx.workspace = true
 craft-xml.workspace = true
