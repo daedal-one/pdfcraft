@@ -612,16 +612,23 @@ impl PdfCraftApp {
         let system = craft::ui::runtime::env::system_text_scale(ctx).unwrap_or(1.0);
         let native = ctx.native_pixels_per_point().unwrap_or(1.0);
         let mut root = RootEnv::new()
-            .mode(self.theme_preference)
+            .mode(if craft::theme::cosmic_config::is_cosmic_unified() {
+                craft::theme::ModeChoice::System
+            } else {
+                self.theme_preference
+            })
             .density(craft::theme::Size::Comfortable)
             .direction(direction)
             .scale(Scale::new(crate::ui_scale::zoom(self.ui_scale, system, native)))
             // Wheel notches scale through the canvas's wheel line; touchpad points through this gain (#1904).
             .wheel_speed(WheelSpeed::new(1.0, self.scroll_speed.touchpad_gain()));
-        if let Ok(theme) = craft::theme::ThemeId::parse("craft.graphite") {
+        let default_theme = if craft::theme::cosmic_config::is_cosmic_unified() { "craft.cosmic" } else { "craft.graphite" };
+        if let Ok(theme) = craft::theme::ThemeId::parse(default_theme) {
             root.set_theme(theme);
         }
-        root.sizes = Arc::clone(sizes);
+        if !craft::theme::cosmic_config::is_cosmic_unified() {
+            root.sizes = Arc::clone(sizes);
+        }
         // Windows caption buttons and the free title band keep the normal arrow while remaining draggable.
         #[cfg(windows)]
         root.values.set(craft::ui::contract::MoveBandCursor::Arrow);
